@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TimeBridge</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="wrap">
+
+    <header>
+      <div class="brand">
+        <div class="logo">T</div>
+        <div>
+          TimeBridge
+          <small>meet across time zones</small>
+        </div>
+      </div>
+
+      <button class="nav-button" onclick="goPlanner()">Plan a meeting</button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <div class="tag">Built for global teams</div>
+
+          <h1>
+            Meet across time zones,
+            <span>without the math.</span>
+          </h1>
+
+          <p>
+            A simple meeting planner for people in different cities.
+            Choose a date and local availability, add your participants,
+            and compare everyone’s local meeting time.
+          </p>
+
+          <button class="hero-button" onclick="goPlanner()">
+            Find a meeting time →
+          </button>
+        </div>
+
+        <div class="preview">
+          <div class="preview-head">
+            <div>
+              <small>BEST MATCH</small>
+              <div><strong>Global team sync</strong></div>
+            </div>
+            <span class="badge">Safe for all</span>
+          </div>
+
+          <div class="preview-main">
+            22:00
+            <small>Seoul · organizer time</small>
+          </div>
+
+          <div class="preview-row">
+            <span>Seoul</span>
+            <strong>22:00</strong>
+            <em>Safe</em>
+          </div>
+
+          <div class="preview-row">
+            <span>Austin</span>
+            <strong>08:00</strong>
+            <em>Safe</em>
+          </div>
+
+          <div class="preview-row">
+            <span>Berlin</span>
+            <strong>15:00</strong>
+            <em>Safe</em>
+          </div>
+        </div>
+      </section>
+
+      <section class="planner" id="planner">
+        <div class="section-title">
+          <div class="tag">Meeting planner</div>
+          <h2>Build your meeting</h2>
+          <p>This simple version runs directly in the browser with Live Server.</p>
+        </div>
+
+        <div class="panel">
+
+          <section class="step">
+            <div class="number">01</div>
+
+            <div>
+              <h3>Meeting details</h3>
+              <p>Choose the date, organizer availability, and duration.</p>
+
+              <div class="grid">
+                <label>
+                  Meeting date
+                  <input id="date" type="date">
+                </label>
+
+                <label>
+                  Duration
+                  <select id="duration">
+                    <option value="30">30 minutes</option>
+                    <option value="60" selected>60 minutes</option>
+                    <option value="90">90 minutes</option>
+                    <option value="120">120 minutes</option>
+                  </select>
+                </label>
+
+                <label>
+                  Available from
+                  <input id="start" type="time" value="18:00">
+                </label>
+
+                <label>
+                  Available until
+                  <input id="end" type="time" value="23:00">
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <section class="step">
+            <div class="number">02</div>
+
+            <div>
+              <h3>Organizer</h3>
+              <p>Select the organizer and their time zone.</p>
+
+              <div class="grid">
+                <label>
+                  Name
+                  <input id="organizerName" type="text" placeholder="Jeonga">
+                </label>
+
+                <label>
+                  Location
+                  <select id="organizerZone">
+                    <option value="">Choose a city</option>
+                    <option value="Asia/Seoul">Seoul · South Korea</option>
+                    <option value="America/Chicago">Austin / Chicago · United States</option>
+                    <option value="America/Los_Angeles">Los Angeles · United States</option>
+                    <option value="America/New_York">New York · United States</option>
+                    <option value="Europe/London">London · United Kingdom</option>
+                    <option value="Europe/Berlin">Berlin · Germany</option>
+                    <option value="Europe/Paris">Paris · France</option>
+                    <option value="Asia/Tokyo">Tokyo · Japan</option>
+                    <option value="Asia/Shanghai">Shanghai / Beijing · China</option>
+                    <option value="Asia/Singapore">Singapore</option>
+                    <option value="Australia/Sydney">Sydney · Australia</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <section class="step">
+            <div class="number">03</div>
+
+            <div>
+              <h3>Participants</h3>
+              <p>Add the people who will join the meeting.</p>
+
+              <div class="participant-list" id="participants"></div>
+
+              <button class="add-button" type="button" onclick="addParticipant()">
+                + Add participant
+              </button>
+            </div>
+          </section>
+
+          <div class="error" id="error"></div>
+
+          <div class="actions">
+            <button class="secondary" type="button" onclick="resetPlanner()">
+              Reset
+            </button>
+
+            <button class="primary" type="button" onclick="findMeeting()">
+              Find best time →
+            </button>
+          </div>
+        </div>
+
+        <section class="results" id="results">
+          <div class="section-title">
+            <div class="tag">Recommendation</div>
+            <h2>Meeting time</h2>
+            <p>The same instant, shown in every participant’s local time.</p>
+          </div>
+
+          <div id="resultContent"></div>
+        </section>
+      </section>
+    </main>
+
+    <footer>
+      TimeBridge · Simple Live Server prototype
+    </footer>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
