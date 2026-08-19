@@ -3,203 +3,322 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TimeBridge</title>
+  <meta name="description" content="Find a meeting time that works across every time zone.">
+  <title>TimeBridge — Meet across time zones</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  >
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-  <div class="wrap">
-
-    <header>
-      <div class="brand">
-        <div class="logo">T</div>
-        <div>
+  <div class="site-shell">
+    <header class="site-header wrap">
+      <a class="brand" href="#" aria-label="TimeBridge home">
+        <img class="brand-mark" src="assets/timebridge-mark.png" alt="">
+        <span>
           TimeBridge
-          <small>meet across time zones</small>
-        </div>
-      </div>
+          <small>Global scheduling, simplified</small>
+        </span>
+      </a>
 
-      <button class="nav-button" onclick="goPlanner()">Plan a meeting</button>
+      <button class="nav-button" type="button" onclick="goPlanner()">
+        Plan a meeting <span>↗</span>
+      </button>
     </header>
 
     <main>
-      <section class="hero">
-        <div>
-          <div class="tag">Built for global teams</div>
+      <section class="hero wrap">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span></span>
+            Built for teams everywhere
+          </div>
 
           <h1>
-            Meet across time zones,
-            <span>without the math.</span>
+            One moment.<br>
+            <em>Every time zone.</em>
           </h1>
 
           <p>
-            A simple meeting planner for people in different cities.
-            Choose a date and local availability, add your participants,
-            and compare everyone’s local meeting time.
+            Bring your global team together without counting hours.
+            Choose a time once and see the right local time for everyone,
+            instantly.
           </p>
 
-          <button class="hero-button" onclick="goPlanner()">
-            Find a meeting time →
-          </button>
+          <div class="hero-actions">
+            <button class="primary hero-button" type="button" onclick="goPlanner()">
+              Find a shared time <span>→</span>
+            </button>
+            <span class="trust-note"><b>24+</b> time zones · Zero guesswork</span>
+          </div>
         </div>
 
-        <div class="preview">
-          <div class="preview-head">
-            <div>
-              <small>BEST MATCH</small>
-              <div><strong>Global team sync</strong></div>
-            </div>
-            <span class="badge">Safe for all</span>
+        <div class="world-visual" aria-label="Local meeting times in Seoul, Berlin and Austin">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="globe-grid"></div>
+
+          <img
+            class="hero-mark"
+            src="assets/timebridge-mark.png"
+            alt="TimeBridge globe and clock symbol"
+          >
+
+          <div class="city-chip city-seoul">
+            <i></i>
+            <span>Seoul<small>22:00</small></span>
           </div>
 
-          <div class="preview-main">
-            22:00
-            <small>Seoul · organizer time</small>
+          <div class="city-chip city-berlin">
+            <i></i>
+            <span>Berlin<small>15:00</small></span>
           </div>
 
-          <div class="preview-row">
-            <span>Seoul</span>
-            <strong>22:00</strong>
-            <em>Safe</em>
+          <div class="city-chip city-austin">
+            <i></i>
+            <span>Austin<small>08:00</small></span>
           </div>
 
-          <div class="preview-row">
-            <span>Austin</span>
-            <strong>08:00</strong>
-            <em>Safe</em>
-          </div>
-
-          <div class="preview-row">
-            <span>Berlin</span>
-            <strong>15:00</strong>
-            <em>Safe</em>
+          <div class="match-card">
+            <div><span class="pulse"></span>Best overlap</div>
+            <strong>60 min</strong>
+            <small>Everyone within work hours</small>
           </div>
         </div>
       </section>
 
-      <section class="planner" id="planner">
-        <div class="section-title">
-          <div class="tag">Meeting planner</div>
-          <h2>Build your meeting</h2>
-          <p>This simple version runs directly in the browser with Live Server.</p>
-        </div>
-
-        <div class="panel">
-
-          <section class="step">
-            <div class="number">01</div>
-
-            <div>
-              <h3>Meeting details</h3>
-              <p>Choose the date, organizer availability, and duration.</p>
-
-              <div class="grid">
-                <label>
-                  Meeting date
-                  <input id="date" type="date">
-                </label>
-
-                <label>
-                  Duration
-                  <select id="duration">
-                    <option value="30">30 minutes</option>
-                    <option value="60" selected>60 minutes</option>
-                    <option value="90">90 minutes</option>
-                    <option value="120">120 minutes</option>
-                  </select>
-                </label>
-
-                <label>
-                  Available from
-                  <input id="start" type="time" value="18:00">
-                </label>
-
-                <label>
-                  Available until
-                  <input id="end" type="time" value="23:00">
-                </label>
-              </div>
+      <section class="planner-shell" id="planner">
+        <div class="planner wrap">
+          <div class="section-title">
+            <div class="eyebrow">
+              <span></span>
+              Meeting planner
             </div>
-          </section>
+            <h2>Find the time that connects.</h2>
+            <p>Set your window, add your team, and we’ll translate the moment.</p>
+          </div>
 
-          <section class="step">
-            <div class="number">02</div>
+          <div class="panel">
+            <section class="step">
+              <div class="number">01</div>
 
-            <div>
-              <h3>Organizer</h3>
-              <p>Select the organizer and their time zone.</p>
+              <div class="step-content">
+                <h3>Meeting details</h3>
+                <p>Choose the exact start time and any meeting length you need.</p>
 
-              <div class="grid">
-                <label>
-                  Name
-                  <input id="organizerName" type="text" placeholder="Jeonga">
-                </label>
+                <div class="grid">
+                  <label>
+                    Meeting date
+                    <input id="date" type="date">
+                  </label>
 
-                <label>
-                  Location
-                  <select id="organizerZone">
-                    <option value="">Choose a city</option>
-                    <option value="Asia/Seoul">Seoul · South Korea</option>
-                    <option value="America/Chicago">Austin / Chicago · United States</option>
-                    <option value="America/Los_Angeles">Los Angeles · United States</option>
-                    <option value="America/New_York">New York · United States</option>
-                    <option value="Europe/London">London · United Kingdom</option>
-                    <option value="Europe/Berlin">Berlin · Germany</option>
-                    <option value="Europe/Paris">Paris · France</option>
-                    <option value="Asia/Tokyo">Tokyo · Japan</option>
-                    <option value="Asia/Shanghai">Shanghai / Beijing · China</option>
-                    <option value="Asia/Singapore">Singapore</option>
-                    <option value="Australia/Sydney">Sydney · Australia</option>
-                  </select>
-                </label>
+                  <label>
+                    Duration (minutes)
+                    <input
+                      id="duration"
+                      type="number"
+                      value="60"
+                      min="1"
+                      max="1440"
+                      inputmode="numeric"
+                      placeholder="e.g. 45"
+                    >
+                  </label>
+
+                  <label>
+                    Start time
+                    <input id="start" type="time" value="18:00">
+                  </label>
+
+                </div>
+
+                <details class="comfort-settings" open>
+                  <summary>
+                    <span class="summary-icon">◷</span>
+                    Organizer availability
+                    <small>Optional · defaults are ready</small>
+                  </summary>
+                  <p>Change how the organizer’s time is labeled. Other locations can be adjusted separately.</p>
+
+                  <details class="range-editor">
+                    <summary>Adjust with start / end ranges</summary>
+                    <div class="comfort-editor">
+                    <div class="rule-row safe-rule">
+                      <div class="rule-name"><i></i><span>Safe</span><small>Best meeting hours</small></div>
+                      <label>Start <output>08:00</output><input id="safeStart" type="range" min="0" max="1410" step="30" value="480" oninput="syncComfortEditor(this.closest('.comfort-settings'))"></label>
+                      <label>End <output>22:00</output><input id="safeEnd" type="range" min="0" max="1410" step="30" value="1320" oninput="syncComfortEditor(this.closest('.comfort-settings'))"></label>
+                    </div>
+
+                    <div class="rule-row possible-rule">
+                      <div class="rule-name"><i></i><span>Possible early</span><small>Usable if needed</small></div>
+                      <label>Start <output>06:00</output><input id="possibleEarlyStart" type="range" min="0" max="1410" step="30" value="360" oninput="syncComfortEditor(this.closest('.comfort-settings'))"></label>
+                      <label>End <output>08:00</output><input id="possibleEarlyEnd" type="range" min="0" max="1410" step="30" value="480" oninput="syncComfortEditor(this.closest('.comfort-settings'))"></label>
+                    </div>
+
+                    <div class="rule-row possible-rule">
+                      <div class="rule-name"><i></i><span>Possible late</span><small>Can cross midnight</small></div>
+                      <label>Start <output>22:00</output><input id="possibleLateStart" type="range" min="0" max="1410" step="30" value="1320" oninput="syncComfortEditor(this.closest('.comfort-settings'))"></label>
+                      <label>End <output>02:00</output><input id="possibleLateEnd" type="range" min="0" max="1410" step="30" value="120" oninput="syncComfortEditor(this.closest('.comfort-settings'))"></label>
+                    </div>
+                    </div>
+                  </details>
+
+                  <div class="slot-editor" data-customized="false">
+                    <div class="slot-editor-heading">
+                      <div>
+                        <strong>Fine-tune 30-minute slots</strong>
+                        <small>Click any slot to cycle its availability.</small>
+                      </div>
+                      <button type="button" onclick="resetSlotProfile(this.closest('.comfort-settings'))">
+                        Reset from ranges
+                      </button>
+                    </div>
+                    <div class="slot-legend"><span class="safe-key">Safe</span><span class="possible-key">Possible</span><span class="unavailable-key">Unavailable</span></div>
+                    <div class="slot-hours"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+                    <div class="slot-grid" aria-label="Organizer 30-minute availability"></div>
+                    <input class="custom-slots" type="hidden">
+                  </div>
+                </details>
               </div>
-            </div>
-          </section>
+            </section>
 
-          <section class="step">
-            <div class="number">03</div>
+            <section class="step">
+              <div class="number">02</div>
 
-            <div>
-              <h3>Participants</h3>
-              <p>Add the people who will join the meeting.</p>
+              <div class="step-content">
+                <h3>Your location</h3>
+                <p>No name needed—just choose the time zone where the meeting starts.</p>
 
-              <div class="participant-list" id="participants"></div>
+                <div class="location-search" id="organizerLocationSearch">
+                  <div class="location-query-grid">
+                    <label>
+                      Country
+                      <input id="organizerCountry" type="text" maxlength="80" placeholder="South Korea">
+                    </label>
 
-              <button class="add-button" type="button" onclick="addParticipant()">
-                + Add participant
+                    <label>
+                      City
+                      <input id="organizerCity" type="search" maxlength="80" placeholder="Search a city">
+                    </label>
+
+                    <button class="search-location" type="button" onclick="searchOrganizerLocation()">
+                      Search
+                    </button>
+                  </div>
+
+                  <div class="quick-locations" aria-label="Popular locations">
+                    <span>Popular</span>
+                    <button type="button" onclick="quickLocation('South Korea', 'Seoul')">Seoul</button>
+                    <button type="button" onclick="quickLocation('United States', 'New York')">New York</button>
+                    <button type="button" onclick="quickLocation('United Kingdom', 'London')">London</button>
+                    <button type="button" onclick="quickLocation('Japan', 'Tokyo')">Tokyo</button>
+                  </div>
+
+                  <input id="organizerZone" type="hidden">
+                  <div class="location-results" id="organizerLocationResults"></div>
+                  <div class="selected-location" id="organizerSelectedLocation"></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="step">
+              <div class="number">03</div>
+
+              <div class="step-content">
+                <h3>Countries or regions</h3>
+                <p>Add the locations whose local times you want to compare.</p>
+
+                <div class="availability-tip">
+                  <span>◷</span>
+                  <div>
+                    <strong>Availability can be different for every location</strong>
+                    <small>Choose a location, then adjust its Safe, Possible, or Unavailable hours.</small>
+                  </div>
+                </div>
+
+                <div class="participant-list" id="participants"></div>
+
+                <button class="add-button" type="button" onclick="addParticipant()">
+                  ＋ Add another location
+                </button>
+              </div>
+            </section>
+
+            <div class="error" id="error"></div>
+
+            <div class="actions">
+              <button class="secondary" type="button" onclick="resetPlanner()">
+                Reset
+              </button>
+              <button class="primary" type="button" onclick="findMeeting()">
+                Find best time <span>→</span>
               </button>
             </div>
+          </div>
+
+          <section class="results" id="results">
+            <div class="section-title">
+              <div class="eyebrow">
+                <span></span>
+                Recommendation
+              </div>
+              <h2>Your shared moment.</h2>
+              <p>The same instant, shown in everyone’s local time.</p>
+            </div>
+
+            <div id="resultContent"></div>
+
+            <section class="email-composer">
+              <div class="email-heading">
+                <div>
+                  <span class="email-kicker">Ready to send</span>
+                  <h3>Email final draft</h3>
+                  <p>Choose a tone, then copy the finished invitation.</p>
+                </div>
+
+                <label class="tone-select">
+                  Email tone
+                  <select id="emailTone" onchange="updateEmailDraft()">
+                    <option value="professional">Professional</option>
+                    <option value="friendly">Friendly</option>
+                    <option value="concise">Short &amp; concise</option>
+                  </select>
+                </label>
+              </div>
+
+              <textarea
+                id="emailDraft"
+                rows="10"
+                aria-label="Editable email draft"
+              ></textarea>
+
+              <div class="email-actions">
+                <span id="copyStatus" aria-live="polite"></span>
+                <button class="primary" type="button" onclick="copyEmailDraft()">
+                  Copy email
+                </button>
+              </div>
+            </section>
           </section>
-
-          <div class="error" id="error"></div>
-
-          <div class="actions">
-            <button class="secondary" type="button" onclick="resetPlanner()">
-              Reset
-            </button>
-
-            <button class="primary" type="button" onclick="findMeeting()">
-              Find best time →
-            </button>
-          </div>
         </div>
-
-        <section class="results" id="results">
-          <div class="section-title">
-            <div class="tag">Recommendation</div>
-            <h2>Meeting time</h2>
-            <p>The same instant, shown in every participant’s local time.</p>
-          </div>
-
-          <div id="resultContent"></div>
-        </section>
       </section>
     </main>
 
     <footer>
-      TimeBridge · Simple Live Server prototype
+      <div class="wrap">
+        <div class="brand footer-brand">
+          <img class="brand-mark" src="assets/timebridge-mark.png" alt="">
+          <span>TimeBridge</span>
+        </div>
+        <p>Make distance feel a little smaller.</p>
+        <span>© 2026 TimeBridge</span>
+      </div>
     </footer>
-
   </div>
 
   <script src="app.js"></script>
