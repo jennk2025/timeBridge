@@ -137,16 +137,25 @@
 
                 </div>
 
-                <details class="comfort-settings" open>
+                <details class="comfort-settings">
                   <summary>
                     <span class="summary-icon">◷</span>
-                    Organizer availability
-                    <small>Optional · defaults are ready</small>
+                    <span class="summary-copy">
+                      <strong>Organizer availability</strong>
+                      <small>Optional · recommended hours are already set</small>
+                    </span>
+                    <span class="summary-chevron" aria-hidden="true">⌄</span>
                   </summary>
-                  <p>Change how the organizer’s time is labeled. Other locations can be adjusted separately.</p>
+                  <p class="availability-intro">Choose when this location is comfortable to meet.</p>
+
+                  <div class="availability-guide" aria-label="Availability levels">
+                    <div class="availability-level safe-level"><i></i><span><strong>Safe</strong><small>Best time</small></span></div>
+                    <div class="availability-level possible-level"><i></i><span><strong>Possible</strong><small>Okay if needed</small></span></div>
+                    <div class="availability-level unavailable-level"><i></i><span><strong>Unavailable</strong><small>Avoid</small></span></div>
+                  </div>
 
                   <details class="range-editor">
-                    <summary>Adjust with start / end ranges</summary>
+                    <summary>Advanced · set time ranges</summary>
                     <div class="comfort-editor">
                     <div class="rule-row safe-rule">
                       <div class="rule-name"><i></i><span>Safe</span><small>Best meeting hours</small></div>
@@ -171,16 +180,21 @@
                   <div class="slot-editor" data-customized="false">
                     <div class="slot-editor-heading">
                       <div>
-                        <strong>Fine-tune 30-minute slots</strong>
-                        <small>Click any slot to cycle its availability.</small>
+                        <strong>Adjust specific times</strong>
+                        <small>Tap a block to change its status.</small>
                       </div>
                       <button type="button" onclick="resetSlotProfile(this.closest('.comfort-settings'))">
                         Reset from ranges
                       </button>
                     </div>
-                    <div class="slot-legend"><span class="safe-key">Safe</span><span class="possible-key">Possible</span><span class="unavailable-key">Unavailable</span></div>
-                    <div class="slot-hours"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
-                    <div class="slot-grid" aria-label="Organizer 30-minute availability"></div>
+                    <div class="slot-toolbar">
+                      <div class="slot-legend"><span class="safe-key">Safe</span><span class="possible-key">Possible</span><span class="unavailable-key">Unavailable</span></div>
+                      <span class="slot-status">30-minute blocks · from ranges</span>
+                    </div>
+                    <div class="slot-timeline">
+                      <div class="slot-hours"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+                      <div class="slot-grid" aria-label="Organizer 30-minute availability"></div>
+                    </div>
                     <input class="custom-slots" type="hidden">
                   </div>
                 </details>
@@ -312,11 +326,13 @@
     <footer>
       <div class="wrap">
         <div class="brand footer-brand">
-          <img class="brand-mark" src="assets/timebridge-mark.png" alt="">
+          <span class="footer-mark-wrap">
+            <img class="brand-mark" src="assets/timebridge-mark.png" alt="">
+          </span>
           <span>TimeBridge</span>
         </div>
         <p>Make distance feel a little smaller.</p>
-        <span>© 2026 TimeBridge</span>
+        <span class="copyright">© 2026 TimeBridge</span>
       </div>
     </footer>
   </div>

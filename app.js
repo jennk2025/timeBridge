@@ -112,6 +112,8 @@ function profileFromRanges(editor) {
 function renderSlotProfile(editor, states) {
   const grid = editor.querySelector(".slot-grid");
   const hidden = editor.querySelector(".custom-slots");
+  const slotEditor = editor.querySelector(".slot-editor");
+  const status = editor.querySelector(".slot-status");
 
   if (!grid || !hidden) {
     return;
@@ -120,6 +122,15 @@ function renderSlotProfile(editor, states) {
   grid.innerHTML = "";
   hidden.value = JSON.stringify(states);
 
+  if (status) {
+    const customized = slotEditor?.dataset.customized === "true";
+
+    status.textContent = customized
+      ? "Custom schedule · saved"
+      : "30-minute blocks · from ranges";
+    status.classList.toggle("customized", customized);
+  }
+
   states.forEach((state, index) => {
     const button = document.createElement("button");
     const start = minutesToClock(index * 30);
@@ -127,8 +138,11 @@ function renderSlotProfile(editor, states) {
 
     button.type = "button";
     button.className = `slot-segment ${state}`;
-    button.title = `${start}–${end}: ${state}`;
-    button.setAttribute("aria-label", button.title);
+    const stateLabel = state[0].toUpperCase() + state.slice(1);
+
+    button.dataset.tooltip = `${start}–${end} · ${stateLabel}`;
+    button.title = `${start}–${end} · ${stateLabel}`;
+    button.setAttribute("aria-label", `${start} to ${end}: ${stateLabel}`);
     button.addEventListener("click", () => {
       const order = ["safe", "possible", "unavailable"];
       const next = order[(order.indexOf(states[index]) + 1) % order.length];
@@ -246,11 +260,20 @@ function addParticipant() {
       <details class="comfort-settings location-comfort">
         <summary>
           <span class="summary-icon">◷</span>
-          Availability settings
-          <small>Optional · using default hours</small>
+          <span class="summary-copy">
+            <strong>Availability</strong>
+            <small>Optional · recommended hours are set</small>
+          </span>
+          <span class="summary-chevron" aria-hidden="true">⌄</span>
         </summary>
+        <p class="availability-intro">Choose when this location is comfortable to meet.</p>
+        <div class="availability-guide" aria-label="Availability levels">
+          <div class="availability-level safe-level"><i></i><span><strong>Safe</strong><small>Best time</small></span></div>
+          <div class="availability-level possible-level"><i></i><span><strong>Possible</strong><small>Okay if needed</small></span></div>
+          <div class="availability-level unavailable-level"><i></i><span><strong>Unavailable</strong><small>Avoid</small></span></div>
+        </div>
         <details class="range-editor">
-          <summary>Adjust with start / end ranges</summary>
+          <summary>Advanced · set time ranges</summary>
           <div class="comfort-editor">
           <div class="rule-row safe-rule">
             <div class="rule-name"><i></i><span>Safe</span><small>Best meeting hours</small></div>
@@ -272,12 +295,17 @@ function addParticipant() {
 
         <div class="slot-editor" data-customized="false">
           <div class="slot-editor-heading">
-            <div><strong>Fine-tune 30-minute slots</strong><small>Click a slot to change its availability.</small></div>
+            <div><strong>Adjust specific times</strong><small>Tap a block to change its status.</small></div>
             <button type="button" onclick="resetSlotProfile(this.closest('.comfort-settings'))">Reset from ranges</button>
           </div>
-          <div class="slot-legend"><span class="safe-key">Safe</span><span class="possible-key">Possible</span><span class="unavailable-key">Unavailable</span></div>
-          <div class="slot-hours"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
-          <div class="slot-grid" aria-label="Location 30-minute availability"></div>
+          <div class="slot-toolbar">
+            <div class="slot-legend"><span class="safe-key">Safe</span><span class="possible-key">Possible</span><span class="unavailable-key">Unavailable</span></div>
+            <span class="slot-status">30-minute blocks</span>
+          </div>
+          <div class="slot-timeline">
+            <div class="slot-hours"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+            <div class="slot-grid" aria-label="Location 30-minute availability"></div>
+          </div>
           <input class="custom-slots" type="hidden">
         </div>
       </details>
@@ -633,7 +661,7 @@ function findMeeting() {
     ? "Smart suggestions"
     : "No workable overlap";
   const recommendationNote = hasWorkableOverlap
-    ? "Ranked every 15 minutes for safety, fairness, and useful spacing."
+    ? "Ranked every 15 minutes by conflict duration, comfort, fairness, and useful spacing. Only brief start/end boundary conflicts within the adaptive tolerance remain workable."
     : everyoneUnavailable
       ? "Every location is Unavailable throughout the day. Change the date or availability profiles."
       : "Every candidate includes at least one Unavailable location. These are fallback options, not recommendations.";
@@ -779,8 +807,8 @@ function findMeeting() {
               ${recommendationNote}
             </p>
             <div class="ranking-criteria">
-              <span>1 · Avoid unavailable</span>
-              <span>2 · Reduce possible</span>
+              <span>1 · Minimize conflict minutes</span>
+              <span>2 · Reduce possible minutes</span>
               <span>3 · Balance everyone</span>
             </div>
           </div>
@@ -1276,16 +1304,33 @@ function evaluateMeetingCandidate(candidate, timeText, duration, people, preferr
     person => meetingComfortState(candidate, duration, person)
   );
   const scores = states.map(state => state.score);
-  const safeCount = states.filter(state => state.score === 100).length;
-  const possibleCount = states.filter(state => state.score === 60).length;
-  const unavailableCount = states.filter(state => state.score === 0).length;
+  const safeCount = states.filter(state => state.label === "Safe").length;
+  const possibleCount = states.filter(state => state.isWorkable && state.label !== "Safe").length;
+  const unavailableCount = states.filter(state => !state.isWorkable).length;
+  const totalUnavailableMinutes = states.reduce(
+    (sum, state) => sum + state.unavailableMinutes,
+    0
+  );
+  const excessUnavailableMinutes = states.reduce(
+    (sum, state) => sum + state.excessUnavailableMinutes,
+    0
+  );
+  const totalPossibleMinutes = states.reduce(
+    (sum, state) => sum + state.possibleMinutes,
+    0
+  );
   const average = scores.reduce((sum, score) => sum + score, 0) / scores.length;
   const variance = scores.reduce(
     (sum, score) => sum + Math.pow(score - average, 2),
     0
   ) / scores.length;
+  // Tiny conflicts are soft friction. A candidate becomes a fallback only when
+  // a participant exceeds the duration-aware unavailable-minute tolerance.
+  const score = unavailableCount > 0 ? 0 : Math.round(average);
   const summary = unavailableCount > 0
-    ? `${unavailableCount} unavailable`
+    ? `${unavailableCount} unavailable (${excessUnavailableMinutes}m over limit)`
+    : totalUnavailableMinutes > 0
+      ? `${totalUnavailableMinutes}m minor conflict`
     : possibleCount > 0
       ? `${safeCount} safe · ${possibleCount} possible`
       : "Safe for everyone";
@@ -1296,9 +1341,13 @@ function evaluateMeetingCandidate(candidate, timeText, duration, people, preferr
     safeCount,
     possibleCount,
     unavailableCount,
+    totalUnavailableMinutes,
+    excessUnavailableMinutes,
+    totalPossibleMinutes,
     minimumScore: Math.min(...scores),
     fairnessPenalty: Math.sqrt(variance),
-    score: Math.round(average),
+    averageScore: Math.round(average),
+    score,
     distance: Math.abs(candidate.getTime() - preferredStart.getTime()),
     summary
   };
@@ -1307,11 +1356,13 @@ function evaluateMeetingCandidate(candidate, timeText, duration, people, preferr
 
 function compareMeetingCandidates(a, b) {
   return (
-    a.unavailableCount - b.unavailableCount
-    || a.possibleCount - b.possibleCount
+    a.excessUnavailableMinutes - b.excessUnavailableMinutes
+    || a.unavailableCount - b.unavailableCount
+    || a.totalUnavailableMinutes - b.totalUnavailableMinutes
+    || a.totalPossibleMinutes - b.totalPossibleMinutes
     || b.minimumScore - a.minimumScore
     || a.fairnessPenalty - b.fairnessPenalty
-    || b.score - a.score
+    || b.averageScore - a.averageScore
     || a.distance - b.distance
     || a.candidate - b.candidate
   );
@@ -1357,35 +1408,101 @@ function selectDiverseTopCandidates(candidates, duration, limit) {
 
 
 function meetingComfortState(date, duration, person) {
-  const checkpoints = [];
+  const counts = { safe: 0, possible: 0, unavailable: 0 };
+  const unavailableOffsets = [];
 
-  for (let elapsed = 0; elapsed < duration; elapsed += 15) {
-    checkpoints.push(
-      comfortState(new Date(date.getTime() + elapsed * 60000), person)
+  // Check every occupied minute in [start, end), but score the whole interval
+  // instead of letting its single worst minute decide the result.
+  for (let elapsed = 0; elapsed < duration; elapsed += 1) {
+    const state = comfortState(
+      new Date(date.getTime() + elapsed * 60000),
+      person
     );
+    const key = state.score === 100
+      ? "safe"
+      : state.score === 60
+        ? "possible"
+        : "unavailable";
+
+    counts[key] += 1;
+
+    if (key === "unavailable") {
+      unavailableOffsets.push(elapsed);
+    }
   }
 
-  checkpoints.push(
-    comfortState(
-      new Date(date.getTime() + Math.max(0, duration - 1) * 60000),
-      person
-    )
-  );
+  // Only short conflicts touching the start/end boundary are treated as clock
+  // or rounding noise. An unavailable minute in the middle is a real conflict.
+  const unavailableOffsetSet = new Set(unavailableOffsets);
+  let leadingUnavailableMinutes = 0;
+  let trailingUnavailableMinutes = 0;
 
-  return checkpoints.reduce(
-    (worst, state) => state.score < worst.score ? state : worst,
-    checkpoints[0]
+  while (unavailableOffsetSet.has(leadingUnavailableMinutes)) {
+    leadingUnavailableMinutes += 1;
+  }
+
+  while (
+    trailingUnavailableMinutes < duration - leadingUnavailableMinutes
+    && unavailableOffsetSet.has(duration - 1 - trailingUnavailableMinutes)
+  ) {
+    trailingUnavailableMinutes += 1;
+  }
+
+  const boundaryUnavailableMinutes =
+    leadingUnavailableMinutes + trailingUnavailableMinutes;
+  const internalUnavailableMinutes = Math.max(
+    0,
+    counts.unavailable - boundaryUnavailableMinutes
   );
+  const unavailableTolerance = Math.min(
+    3,
+    Math.max(1, Math.ceil(duration * 0.03))
+  );
+  const excessUnavailableMinutes = Math.max(
+    0,
+    boundaryUnavailableMinutes - unavailableTolerance
+  ) + internalUnavailableMinutes;
+  const isWorkable = internalUnavailableMinutes === 0
+    && boundaryUnavailableMinutes <= unavailableTolerance;
+  const score = Math.round(
+    (counts.safe * 100 + counts.possible * 60) / duration
+  );
+  const hasFriction = counts.possible > 0 || counts.unavailable > 0;
+
+  return {
+    label: !isWorkable
+      ? `Unavailable (${counts.unavailable}m)`
+      : counts.unavailable > 0
+        ? `Possible (${counts.unavailable}m conflict)`
+        : hasFriction
+          ? "Possible"
+          : "Safe",
+    className: !isWorkable ? "late" : hasFriction ? "possible" : "comfortable",
+    score,
+    safeMinutes: counts.safe,
+    possibleMinutes: counts.possible,
+    unavailableMinutes: counts.unavailable,
+    boundaryUnavailableMinutes,
+    internalUnavailableMinutes,
+    excessUnavailableMinutes,
+    unavailableTolerance,
+    isWorkable
+  };
 }
 
 
 function meetingScore(date, people, duration) {
-  const total = people.reduce(
-    (sum, person) => sum + meetingComfortState(date, duration, person).score,
-    0
+  const states = people.map(
+    person => meetingComfortState(date, duration, person)
   );
 
-  return Math.round(total / people.length);
+  if (states.some(state => !state.isWorkable)) {
+    return 0;
+  }
+
+  return Math.round(
+    states.reduce((sum, state) => sum + state.score, 0) / states.length
+  );
 }
 
 
